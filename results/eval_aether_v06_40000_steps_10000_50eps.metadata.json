@@ -1,0 +1,44 @@
+{
+  "evaluator_version": "4.0.0",
+  "created_utc": "2027-01-01T15:25:45.860604+00:00",
+  "model_path": "E:\\Downloads for E\\Shojib E\\landing rocket project\\AETHER_FIXED_COMPLETE (1)\\models\\v06\\checkpoints\\aether_v06_40000_steps.zip",
+  "model_sha256": "54d3aec66314a3c0798edc3d0c13d2bc9a695f4ecfa6b9fc36bd6574a07d48b4",
+  "episodes": 50,
+  "seed_start": 10000,
+  "seed_end": 10049,
+  "env_id": "LunarLander-v3",
+  "thresholds": {
+    "max_horizontal_speed_sim_units_per_sec": 0.3,
+    "max_vertical_speed_sim_units_per_sec": 0.3,
+    "max_angle_rad": 0.2,
+    "note": "Provisional engineering thresholds; not calibrated safety limits."
+  },
+  "engine_proxy_weights": {
+    "main_engine_per_step": 0.3,
+    "side_engine_per_step": 0.03,
+    "note": "Declared proxy matching LunarLander reward penalty magnitudes. No fuel tank exists in this simulator."
+  },
+  "versions": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "gymnasium": "1.4.0",
+    "stable_baselines3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "summary": {
+    "precision_successes": 5,
+    "precision_rate": 0.1,
+    "wilson_95_ci": [
+      0.0435,
+      0.2136
+    ],
+    "mean_reward": 149.885,
+    "median_reward": 190.272,
+    "reward_std": 92.299
+  },
+  "notes": [
+    "First-contact speeds use the pre-step raw velocity of the step in which leg contact first appeared (50 Hz approximation, not exact impact velocity).",
+    "Pad success requires BOTH leg body x-positions inside [helipad_x1, helipad_x2] when leg telemetry is available; otherwise body-centre fallback (see leg_telemetry_available column).",
+    "Crash (game_over) and out-of-bounds take priority over settled when conditions coincide."
+  ]
+}
