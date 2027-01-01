@@ -1,0 +1,36 @@
+AETHER - FIXED COMPLETE PROJECT
+================================
+You do NOT need the small delivery ZIP anymore. This full project already
+contains the new evaluator, updated dashboard, tests, models and results.
+
+DO THIS (exact order, one step at a time):
+1. Extract this ZIP somewhere, e.g. E:\AETHER_FIXED\
+2. Open that extracted folder (you must SEE requirements.txt, app.py,
+   RUN_ME.ps1, models\ and src\ in it).
+3. In that folder, open PowerShell:
+   - Click the address bar in File Explorer, type: powershell  -> Enter
+   OR right-click folder -> "Open in Terminal"
+4. Allow scripts for this session only:
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+   (type Y if asked)
+5. Run the setup script:
+   .\RUN_ME.ps1
+   This installs everything, runs the 17 tests, then evaluates all
+   3 models (50 episodes each). Takes a few minutes. Do not paste
+   many commands at once - the script does it in the right order.
+6. When it finishes, run the dashboard (separate command):
+   .\.venv\Scripts\Activate.ps1
+   streamlit run app.py
+7. To watch the rocket (optional, separate terminal):
+   python -m src.play --model models/best/best_model --episodes 3
+
+TROUBLESHOOTING
+- "requirements.txt not found" = you are in the WRONG folder.
+  Go back to step 2. The folder must contain requirements.txt.
+- "No module named gymnasium" = step 5 did not finish. Re-run .\RUN_ME.ps1
+- "streamlit is not recognized" = you forgot Activate.ps1, or step 5
+  did not finish. Run: .\.venv\Scripts\Activate.ps1  then try again.
+  Alternative that always works:  .\.venv\Scripts\streamlit.exe run app.py
+- "'.\RUN_ME.ps1' cannot be loaded" = run step 4 first.
+
+Send me the FULL output of .\RUN_ME.ps1 if anything fails.
